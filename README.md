@@ -1,36 +1,167 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Frontend - Subscription Management Platform
+
+A modern subscription and team management platform built with Next.js 15, featuring user authentication, subscription plans, team management, and dashboard functionality.
+
+## Features
+
+- **Authentication System** - Secure user login and registration
+- **Dashboard** - Comprehensive user dashboard with analytics
+- **Subscription Management** - Handle subscription plans and billing
+- **Team Management** - Create and manage teams with role-based access
+- **User Management** - Admin tools for user administration
+- **Invoice System** - Generate and manage invoices
+- **Responsive Design** - Mobile-first approach with TailwindCSS and DaisyUI
+
+## Tech Stack
+
+- **Framework**: Next.js 15 with App Router
+- **Language**: TypeScript
+- **Styling**: TailwindCSS 4 + DaisyUI 5
+- **State Management**: Redux Toolkit
+- **Icons**: Heroicons
+- **Runtime**: React 19
+
+## Project Structure
+
+```
+├── app/                    # Next.js App Router pages
+│   ├── auth/              # Authentication pages
+│   ├── dashboard/         # Dashboard pages
+│   ├── management/        # Management interface
+│   ├── plans/             # Subscription plans
+│   └── subscription/      # Subscription management
+├── components/            # Reusable React components
+│   ├── auth/             # Authentication components
+│   ├── dashboard/        # Dashboard components
+│   ├── ui/               # UI components
+│   └── ...               # Feature-specific components
+├── lib/                  # Utility libraries
+│   ├── api/              # API utilities
+│   ├── hooks/            # Custom React hooks
+│   ├── store/            # Redux store configuration
+│   ├── types/            # TypeScript type definitions
+│   └── utils/            # Helper utilities
+└── public/               # Static assets
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ 
+- npm, yarn, pnpm, or bun
+
+### Installation
+
+1. Clone the repository
+2. Install dependencies:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Set up environment variables:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cp .env.example .env
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Edit `.env` and configure:
+```env
+NEXT_PUBLIC_API_URL=your_api_url_here
+```
 
-## Learn More
+### Development
 
-To learn more about Next.js, take a look at the following resources:
+Start the development server:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+# Standard development server
+npm run dev
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# With Turbopack (faster)
+npm run dev-fast
 
-## Deploy on Vercel
+# Legacy mode (without Turbopack)
+npm run dev-legacy
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Available Scripts
+
+- `npm run dev` - Start development server with Turbopack
+- `npm run dev-fast` - Start development server with Turbopack on port 3000
+- `npm run dev-legacy` - Start development server without Turbopack
+- `npm run build` - Build for production with Turbopack
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
+- `npm run test-api` - Test API endpoints
+
+## Environment Variables
+
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `NEXT_PUBLIC_API_URL` | Backend API URL | Yes |
+
+## Development Guidelines
+
+### Code Style
+- TypeScript for type safety
+- ESLint for code quality
+- Component-based architecture
+- Custom hooks for reusable logic
+
+### State Management
+- Redux Toolkit for global state
+- Local state for component-specific data
+- Custom hooks for complex state logic
+
+### Styling
+- TailwindCSS for utility-first styling
+- DaisyUI for pre-built components
+- Responsive design principles
+- Dark/light theme support
+
+## Deployment
+
+### Vercel (Recommended)
+The easiest way to deploy is using the [Vercel Platform](https://vercel.com/new):
+
+1. Connect your repository
+2. Configure environment variables
+3. Deploy automatically on push
+
+### Other Platforms
+Build the application:
+
+```bash
+npm run build
+npm run start
+```
+
+## API Integration
+
+The application expects a backend API. Configure the API URL in your environment variables and ensure the following endpoints are available:
+
+- Authentication endpoints
+- User management
+- Subscription management
+- Team management
+- Invoice generation
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Run tests and linting
+5. Submit a pull request
+
+## License
+
+This project is private and proprietary.
+
+## Support
+
+For support and questions, please contact the development team.
